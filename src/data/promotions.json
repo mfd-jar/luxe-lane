@@ -1,0 +1,26 @@
+[
+  {
+    "id": "promo-001",
+    "title": "Summer Collection",
+    "subtitle": "Up to 50% Off",
+    "image": "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=1600",
+    "link": "/products?sale=true",
+    "cta": "Shop Now"
+  },
+  {
+    "id": "promo-002",
+    "title": "New Arrivals",
+    "subtitle": "Fresh Styles Just Landed",
+    "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600",
+    "link": "/products?tag=new",
+    "cta": "Explore Now"
+  },
+  {
+    "id": "promo-003",
+    "title": "Premium Watches",
+    "subtitle": "Timeless Elegance",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600",
+    "link": "/products?category=accessories",
+    "cta": "Discover"
+  }
+]

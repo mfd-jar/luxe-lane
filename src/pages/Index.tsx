@@ -1,15 +1,61 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
-import { ArrowRight, TrendingUp, Shield, Truck } from "lucide-react";
+import { ArrowRight, TrendingUp, Shield, Truck, Zap, Tag } from "lucide-react";
 import products from "@/data/products.json";
 import categories from "@/data/categories.json";
+import promotions from "@/data/promotions.json";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { CountdownTimer } from "@/components/CountdownTimer";
 
 export default function Index() {
   const featuredProducts = products.filter(p => p.featured).slice(0, 4);
+  const saleProducts = products.filter(p => p.originalPrice).slice(0, 4);
+  
+  // Flash sale ends in 6 hours from now
+  const flashSaleEndTime = new Date(Date.now() + 6 * 60 * 60 * 1000);
 
   return (
     <div className="min-h-screen">
+      {/* Promotional Banners Carousel */}
+      <section className="container mx-auto px-4 py-8">
+        <Carousel className="w-full">
+          <CarouselContent>
+            {promotions.map((promo) => (
+              <CarouselItem key={promo.id}>
+                <Link to={promo.link} className="block group">
+                  <div className="relative h-[400px] rounded-2xl overflow-hidden">
+                    <img
+                      src={promo.image}
+                      alt={promo.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex items-center">
+                      <div className="px-12 text-white max-w-xl">
+                        <h2 className="text-5xl font-display font-bold mb-4">{promo.title}</h2>
+                        <p className="text-2xl mb-6">{promo.subtitle}</p>
+                        <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                          {promo.cta}
+                          <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="left-4" />
+          <CarouselNext className="right-4" />
+        </Carousel>
+      </section>
+
       {/* Hero Section */}
       <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
         <div 
@@ -68,6 +114,74 @@ export default function Index() {
               </div>
               <h3 className="font-semibold text-lg mb-2">Premium Quality</h3>
               <p className="text-muted-foreground">Curated luxury products</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Flash Sales Section */}
+      <section className="py-20 bg-gradient-to-b from-destructive/10 to-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 bg-destructive/20 text-destructive px-4 py-2 rounded-full mb-4">
+              <Zap className="h-5 w-5" />
+              <span className="font-semibold uppercase text-sm">Flash Sale</span>
+            </div>
+            <h2 className="text-4xl font-display font-bold mb-4">Limited Time Offers</h2>
+            <p className="text-muted-foreground text-lg mb-6">Hurry! These deals won't last long</p>
+            <CountdownTimer targetDate={flashSaleEndTime} />
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {saleProducts.map(product => (
+              <ProductCard
+                key={product.id}
+                id={product.id}
+                title={product.title}
+                price={product.price}
+                originalPrice={product.originalPrice}
+                image={product.images[0]}
+                rating={product.rating}
+                reviewCount={product.reviewCount}
+                tags={product.tags}
+              />
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button asChild size="lg" variant="destructive">
+              <Link to="/products?sale=true">
+                View All Flash Sales
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Special Offers Banner */}
+      <section className="py-12 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="relative group overflow-hidden rounded-xl p-8 gold-gradient text-white hover-lift cursor-pointer">
+              <Tag className="h-12 w-12 mb-4" />
+              <h3 className="text-2xl font-bold mb-2">Weekend Sale</h3>
+              <p className="text-white/90 mb-4">Extra 20% off on all items</p>
+              <span className="text-sm font-semibold">Use code: WEEKEND20</span>
+            </div>
+            
+            <div className="relative group overflow-hidden rounded-xl p-8 bg-gradient-to-br from-primary to-primary/70 text-primary-foreground hover-lift cursor-pointer">
+              <Shield className="h-12 w-12 mb-4" />
+              <h3 className="text-2xl font-bold mb-2">Member Exclusive</h3>
+              <p className="opacity-90 mb-4">Free shipping on orders $200+</p>
+              <span className="text-sm font-semibold">Join Now →</span>
+            </div>
+            
+            <div className="relative group overflow-hidden rounded-xl p-8 bg-gradient-to-br from-secondary to-secondary/70 text-secondary-foreground hover-lift cursor-pointer">
+              <TrendingUp className="h-12 w-12 mb-4" />
+              <h3 className="text-2xl font-bold mb-2">Bundle & Save</h3>
+              <p className="opacity-90 mb-4">Buy 3 items, get 15% off</p>
+              <span className="text-sm font-semibold">Shop Bundles →</span>
             </div>
           </div>
         </div>
