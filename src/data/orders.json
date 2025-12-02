@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ord-001",
+    "userId": "user-001",
+    "date": "2025-11-20",
+    "status": "delivered",
+    "total": 599.99,
+    "items": [
+      {
+        "productId": "prod-001",
+        "title": "Premium Leather Jacket",
+        "price": 599.99,
+        "quantity": 1,
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400"
+      }
+    ],
+    "shipping": {
+      "address": "123 Main St, New York, NY 10001",
+      "method": "Express",
+      "cost": 0
+    },
+    "tracking": "TRK123456789",
+    "timeline": [
+      { "status": "ordered", "date": "2025-11-20", "completed": true },
+      { "status": "processing", "date": "2025-11-21", "completed": true },
+      { "status": "shipped", "date": "2025-11-22", "completed": true },
+      { "status": "delivered", "date": "2025-11-25", "completed": true }
+    ]
+  },
+  {
+    "id": "ord-002",
+    "userId": "user-001",
+    "date": "2025-11-28",
+    "status": "shipped",
+    "total": 299.99,
+    "items": [
+      {
+        "productId": "prod-005",
+        "title": "Wireless Headphones",
+        "price": 299.99,
+        "quantity": 1,
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+      }
+    ],
+    "shipping": {
+      "address": "123 Main St, New York, NY 10001",
+      "method": "Standard",
+      "cost": 9.99
+    },
+    "tracking": "TRK987654321",
+    "timeline": [
+      { "status": "ordered", "date": "2025-11-28", "completed": true },
+      { "status": "processing", "date": "2025-11-29", "completed": true },
+      { "status": "shipped", "date": "2025-11-30", "completed": true },
+      { "status": "delivered", "date": "2025-12-05", "completed": false }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "user-001",
+    "username": "sarah.johnson",
+    "email": "sarah@example.com",
+    "name": "Sarah Johnson",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    "role": "buyer",
+    "joinDate": "2024-03-15"
+  },
+  {
+    "id": "user-002",
+    "username": "michael.chen",
+    "email": "michael@example.com",
+    "name": "Michael Chen",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+    "role": "buyer",
+    "joinDate": "2024-05-22"
+  },
+  {
+    "id": "user-seller-001",
+    "username": "elite.store",
+    "email": "elite@example.com",
+    "name": "Elite Fashion Store",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Elite",
+    "role": "seller",
+    "joinDate": "2024-01-10",
+    "storeName": "Elite Fashion"
+  }
+]

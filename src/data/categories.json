@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cat-001",
+    "name": "Fashion",
+    "slug": "fashion",
+    "image": "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600",
+    "productCount": 45
+  },
+  {
+    "id": "cat-002",
+    "name": "Accessories",
+    "slug": "accessories",
+    "image": "https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?w=600",
+    "productCount": 32
+  },
+  {
+    "id": "cat-003",
+    "name": "Electronics",
+    "slug": "electronics",
+    "image": "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600",
+    "productCount": 28
+  },
+  {
+    "id": "cat-004",
+    "name": "Home & Living",
+    "slug": "home-living",
+    "image": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600",
+    "productCount": 56
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "rev-001",
+    "productId": "prod-001",
+    "userId": "user-001",
+    "userName": "Sarah Johnson",
+    "userAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    "rating": 5,
+    "comment": "Absolutely love this jacket! The quality is outstanding and it fits perfectly. Worth every penny.",
+    "date": "2025-11-15",
+    "verified": true
+  },
+  {
+    "id": "rev-002",
+    "productId": "prod-001",
+    "userId": "user-002",
+    "userName": "Michael Chen",
+    "userAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+    "rating": 4,
+    "comment": "Great jacket, but took a while to break in. Now it's my favorite piece.",
+    "date": "2025-11-10",
+    "verified": true
+  },
+  {
+    "id": "rev-003",
+    "productId": "prod-002",
+    "userId": "user-003",
+    "userName": "Emma Williams",
+    "userAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
+    "rating": 5,
+    "comment": "This watch is stunning! The craftsmanship is impeccable. Highly recommend!",
+    "date": "2025-11-12",
+    "verified": true
+  },
+  {
+    "id": "rev-004",
+    "productId": "prod-003",
+    "userId": "user-004",
+    "userName": "James Brown",
+    "userAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+    "rating": 4,
+    "comment": "Good sunglasses for the price. Comfortable and stylish.",
+    "date": "2025-11-08",
+    "verified": true
+  },
+  {
+    "id": "rev-005",
+    "productId": "prod-005",
+    "userId": "user-005",
+    "userName": "Olivia Davis",
+    "userAvatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Olivia",
+    "rating": 5,
+    "comment": "Best headphones I've ever owned! Sound quality is amazing and battery lasts forever.",
+    "date": "2025-11-14",
+    "verified": true
+  }
+]
