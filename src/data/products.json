@@ -1,0 +1,137 @@
+[
+  {
+    "id": "prod-001",
+    "title": "Premium Leather Jacket",
+    "description": "Handcrafted Italian leather jacket with premium finish. Perfect for any season.",
+    "price": 599.99,
+    "originalPrice": 799.99,
+    "images": [
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800",
+      "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=800"
+    ],
+    "category": "Fashion",
+    "stock": 15,
+    "rating": 4.8,
+    "reviewCount": 124,
+    "featured": true,
+    "tags": ["new", "premium"]
+  },
+  {
+    "id": "prod-002",
+    "title": "Minimalist Watch",
+    "description": "Swiss-made automatic watch with sapphire crystal and leather strap.",
+    "price": 899.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
+    ],
+    "category": "Accessories",
+    "stock": 8,
+    "rating": 4.9,
+    "reviewCount": 89,
+    "featured": true,
+    "tags": ["luxury", "bestseller"]
+  },
+  {
+    "id": "prod-003",
+    "title": "Designer Sunglasses",
+    "description": "Polarized UV protection sunglasses with titanium frame.",
+    "price": 249.99,
+    "originalPrice": 349.99,
+    "images": [
+      "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800",
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
+    ],
+    "category": "Accessories",
+    "stock": 25,
+    "rating": 4.6,
+    "reviewCount": 156,
+    "featured": false,
+    "tags": ["sale"]
+  },
+  {
+    "id": "prod-004",
+    "title": "Cashmere Sweater",
+    "description": "100% pure cashmere sweater, handwoven in Scotland.",
+    "price": 379.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800",
+      "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800"
+    ],
+    "category": "Fashion",
+    "stock": 12,
+    "rating": 4.7,
+    "reviewCount": 78,
+    "featured": true,
+    "tags": ["premium"]
+  },
+  {
+    "id": "prod-005",
+    "title": "Wireless Headphones",
+    "description": "Premium noise-cancelling headphones with 30-hour battery life.",
+    "price": 299.99,
+    "originalPrice": 399.99,
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
+    ],
+    "category": "Electronics",
+    "stock": 30,
+    "rating": 4.8,
+    "reviewCount": 234,
+    "featured": false,
+    "tags": ["sale", "bestseller"]
+  },
+  {
+    "id": "prod-006",
+    "title": "Leather Messenger Bag",
+    "description": "Handcrafted full-grain leather messenger bag with brass hardware.",
+    "price": 449.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
+    ],
+    "category": "Accessories",
+    "stock": 18,
+    "rating": 4.9,
+    "reviewCount": 142,
+    "featured": true,
+    "tags": ["new", "premium"]
+  },
+  {
+    "id": "prod-007",
+    "title": "Silk Tie Set",
+    "description": "Handmade Italian silk tie with matching pocket square.",
+    "price": 129.99,
+    "originalPrice": 179.99,
+    "images": [
+      "https://images.unsplash.com/photo-1585487002990-4ec5f59f8116?w=800"
+    ],
+    "category": "Accessories",
+    "stock": 40,
+    "rating": 4.5,
+    "reviewCount": 67,
+    "featured": false,
+    "tags": ["sale"]
+  },
+  {
+    "id": "prod-008",
+    "title": "Premium Sneakers",
+    "description": "Handcrafted Italian leather sneakers with memory foam insole.",
+    "price": 349.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800",
+      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800"
+    ],
+    "category": "Fashion",
+    "stock": 22,
+    "rating": 4.7,
+    "reviewCount": 198,
+    "featured": true,
+    "tags": ["bestseller"]
+  }
+]
