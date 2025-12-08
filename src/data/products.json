@@ -10,11 +10,15 @@
       "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=800"
     ],
     "category": "Fashion",
+    "subcategory": "Jackets",
+    "brand": "LuxeWear",
     "stock": 15,
     "rating": 4.8,
     "reviewCount": 124,
     "featured": true,
-    "tags": ["new", "premium"]
+    "tags": ["new", "premium"],
+    "sold": 342,
+    "createdAt": "2024-11-15"
   },
   {
     "id": "prod-002",
@@ -27,11 +31,15 @@
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"
     ],
     "category": "Accessories",
+    "subcategory": "Watches",
+    "brand": "ChronoLux",
     "stock": 8,
     "rating": 4.9,
     "reviewCount": 89,
     "featured": true,
-    "tags": ["luxury", "bestseller"]
+    "tags": ["luxury", "bestseller"],
+    "sold": 567,
+    "createdAt": "2024-10-20"
   },
   {
     "id": "prod-003",
@@ -44,11 +52,15 @@
       "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"
     ],
     "category": "Accessories",
+    "subcategory": "Eyewear",
+    "brand": "VisionElite",
     "stock": 25,
     "rating": 4.6,
     "reviewCount": 156,
     "featured": false,
-    "tags": ["sale"]
+    "tags": ["sale"],
+    "sold": 890,
+    "createdAt": "2024-09-10"
   },
   {
     "id": "prod-004",
@@ -61,15 +73,19 @@
       "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800"
     ],
     "category": "Fashion",
+    "subcategory": "Sweaters",
+    "brand": "ScottishKnit",
     "stock": 12,
     "rating": 4.7,
     "reviewCount": 78,
     "featured": true,
-    "tags": ["premium"]
+    "tags": ["premium"],
+    "sold": 234,
+    "createdAt": "2024-11-01"
   },
   {
     "id": "prod-005",
-    "title": "Wireless Headphones",
+    "title": "Wireless Headphones Pro",
     "description": "Premium noise-cancelling headphones with 30-hour battery life.",
     "price": 299.99,
     "originalPrice": 399.99,
@@ -78,11 +94,15 @@
       "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800"
     ],
     "category": "Electronics",
+    "subcategory": "Audio",
+    "brand": "SoundMax",
     "stock": 30,
     "rating": 4.8,
     "reviewCount": 234,
     "featured": false,
-    "tags": ["sale", "bestseller"]
+    "tags": ["sale", "bestseller"],
+    "sold": 1245,
+    "createdAt": "2024-08-15"
   },
   {
     "id": "prod-006",
@@ -95,11 +115,15 @@
       "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
     ],
     "category": "Accessories",
+    "subcategory": "Bags",
+    "brand": "CraftLeather",
     "stock": 18,
     "rating": 4.9,
     "reviewCount": 142,
     "featured": true,
-    "tags": ["new", "premium"]
+    "tags": ["new", "premium"],
+    "sold": 456,
+    "createdAt": "2024-11-20"
   },
   {
     "id": "prod-007",
@@ -111,11 +135,15 @@
       "https://images.unsplash.com/photo-1585487002990-4ec5f59f8116?w=800"
     ],
     "category": "Accessories",
+    "subcategory": "Ties",
+    "brand": "MilanoSilk",
     "stock": 40,
     "rating": 4.5,
     "reviewCount": 67,
     "featured": false,
-    "tags": ["sale"]
+    "tags": ["sale"],
+    "sold": 189,
+    "createdAt": "2024-07-25"
   },
   {
     "id": "prod-008",
@@ -128,10 +156,342 @@
       "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800"
     ],
     "category": "Fashion",
+    "subcategory": "Shoes",
+    "brand": "StepLuxe",
     "stock": 22,
     "rating": 4.7,
     "reviewCount": 198,
     "featured": true,
-    "tags": ["bestseller"]
+    "tags": ["bestseller"],
+    "sold": 876,
+    "createdAt": "2024-09-05"
+  },
+  {
+    "id": "prod-009",
+    "title": "Smart Home Speaker",
+    "description": "Voice-controlled smart speaker with premium 360° audio and smart home integration.",
+    "price": 199.99,
+    "originalPrice": 279.99,
+    "images": [
+      "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800",
+      "https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=800"
+    ],
+    "category": "Electronics",
+    "subcategory": "Smart Home",
+    "brand": "TechNova",
+    "stock": 45,
+    "rating": 4.4,
+    "reviewCount": 312,
+    "featured": true,
+    "tags": ["sale", "new"],
+    "sold": 1567,
+    "createdAt": "2024-11-10"
+  },
+  {
+    "id": "prod-010",
+    "title": "Luxury Perfume Collection",
+    "description": "Exclusive eau de parfum with notes of oud, amber and sandalwood.",
+    "price": 189.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800"
+    ],
+    "category": "Accessories",
+    "subcategory": "Fragrances",
+    "brand": "Essence",
+    "stock": 35,
+    "rating": 4.8,
+    "reviewCount": 245,
+    "featured": false,
+    "tags": ["premium", "bestseller"],
+    "sold": 678,
+    "createdAt": "2024-10-15"
+  },
+  {
+    "id": "prod-011",
+    "title": "Designer Wool Coat",
+    "description": "Double-breasted wool coat with silk lining, perfect for winter elegance.",
+    "price": 699.99,
+    "originalPrice": 899.99,
+    "images": [
+      "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800",
+      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800"
+    ],
+    "category": "Fashion",
+    "subcategory": "Coats",
+    "brand": "LuxeWear",
+    "stock": 10,
+    "rating": 4.9,
+    "reviewCount": 87,
+    "featured": true,
+    "tags": ["sale", "luxury"],
+    "sold": 234,
+    "createdAt": "2024-11-25"
+  },
+  {
+    "id": "prod-012",
+    "title": "Ceramic Vase Set",
+    "description": "Handcrafted minimalist ceramic vases, set of 3 different sizes.",
+    "price": 149.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800",
+      "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?w=800"
+    ],
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "brand": "ArtisanHome",
+    "stock": 28,
+    "rating": 4.6,
+    "reviewCount": 123,
+    "featured": false,
+    "tags": ["new"],
+    "sold": 345,
+    "createdAt": "2024-10-28"
+  },
+  {
+    "id": "prod-013",
+    "title": "Espresso Machine Pro",
+    "description": "Professional-grade espresso machine with built-in grinder and milk frother.",
+    "price": 1299.99,
+    "originalPrice": 1599.99,
+    "images": [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800",
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800"
+    ],
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "brand": "BrewMaster",
+    "stock": 6,
+    "rating": 4.9,
+    "reviewCount": 178,
+    "featured": true,
+    "tags": ["sale", "luxury", "bestseller"],
+    "sold": 432,
+    "createdAt": "2024-09-20"
+  },
+  {
+    "id": "prod-014",
+    "title": "Wireless Earbuds Elite",
+    "description": "True wireless earbuds with active noise cancellation and 8-hour battery.",
+    "price": 179.99,
+    "originalPrice": 229.99,
+    "images": [
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800",
+      "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800"
+    ],
+    "category": "Electronics",
+    "subcategory": "Audio",
+    "brand": "SoundMax",
+    "stock": 50,
+    "rating": 4.7,
+    "reviewCount": 456,
+    "featured": false,
+    "tags": ["sale", "bestseller"],
+    "sold": 2345,
+    "createdAt": "2024-08-01"
+  },
+  {
+    "id": "prod-015",
+    "title": "Luxury Bedding Set",
+    "description": "Egyptian cotton 1000 thread count bedding set, includes duvet cover and pillowcases.",
+    "price": 399.99,
+    "originalPrice": 549.99,
+    "images": [
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800"
+    ],
+    "category": "Home & Living",
+    "subcategory": "Bedroom",
+    "brand": "SleepLuxe",
+    "stock": 20,
+    "rating": 4.8,
+    "reviewCount": 234,
+    "featured": true,
+    "tags": ["sale", "premium"],
+    "sold": 567,
+    "createdAt": "2024-10-05"
+  },
+  {
+    "id": "prod-016",
+    "title": "Carbon Fiber Wallet",
+    "description": "Slim RFID-blocking wallet made from aerospace-grade carbon fiber.",
+    "price": 89.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800"
+    ],
+    "category": "Accessories",
+    "subcategory": "Wallets",
+    "brand": "TechCarry",
+    "stock": 60,
+    "rating": 4.5,
+    "reviewCount": 189,
+    "featured": false,
+    "tags": ["new"],
+    "sold": 890,
+    "createdAt": "2024-11-18"
+  },
+  {
+    "id": "prod-017",
+    "title": "Smart Fitness Watch",
+    "description": "Advanced fitness tracker with heart rate monitoring, GPS, and 14-day battery.",
+    "price": 249.99,
+    "originalPrice": 329.99,
+    "images": [
+      "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800",
+      "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800"
+    ],
+    "category": "Electronics",
+    "subcategory": "Wearables",
+    "brand": "FitPro",
+    "stock": 35,
+    "rating": 4.6,
+    "reviewCount": 567,
+    "featured": true,
+    "tags": ["sale", "bestseller"],
+    "sold": 1890,
+    "createdAt": "2024-09-15"
+  },
+  {
+    "id": "prod-018",
+    "title": "Designer Scarf",
+    "description": "Hand-printed silk scarf with exclusive artistic pattern.",
+    "price": 199.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=800"
+    ],
+    "category": "Accessories",
+    "subcategory": "Scarves",
+    "brand": "SilkArt",
+    "stock": 25,
+    "rating": 4.7,
+    "reviewCount": 98,
+    "featured": false,
+    "tags": ["luxury", "premium"],
+    "sold": 234,
+    "createdAt": "2024-10-22"
+  },
+  {
+    "id": "prod-019",
+    "title": "Minimalist Desk Lamp",
+    "description": "LED desk lamp with wireless charging base and adjustable color temperature.",
+    "price": 129.99,
+    "originalPrice": 169.99,
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800"
+    ],
+    "category": "Home & Living",
+    "subcategory": "Lighting",
+    "brand": "LumiDesign",
+    "stock": 40,
+    "rating": 4.4,
+    "reviewCount": 156,
+    "featured": false,
+    "tags": ["sale"],
+    "sold": 678,
+    "createdAt": "2024-08-28"
+  },
+  {
+    "id": "prod-020",
+    "title": "Premium Yoga Mat",
+    "description": "Eco-friendly natural rubber yoga mat with alignment guides.",
+    "price": 79.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800"
+    ],
+    "category": "Fashion",
+    "subcategory": "Sports",
+    "brand": "ZenFit",
+    "stock": 55,
+    "rating": 4.8,
+    "reviewCount": 234,
+    "featured": false,
+    "tags": ["new", "bestseller"],
+    "sold": 1234,
+    "createdAt": "2024-11-05"
+  },
+  {
+    "id": "prod-021",
+    "title": "Portable Projector 4K",
+    "description": "Compact 4K projector with built-in speakers and streaming capability.",
+    "price": 599.99,
+    "originalPrice": 799.99,
+    "images": [
+      "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"
+    ],
+    "category": "Electronics",
+    "subcategory": "Entertainment",
+    "brand": "ViewMax",
+    "stock": 12,
+    "rating": 4.5,
+    "reviewCount": 189,
+    "featured": true,
+    "tags": ["sale", "new"],
+    "sold": 345,
+    "createdAt": "2024-11-22"
+  },
+  {
+    "id": "prod-022",
+    "title": "Leather Belt Premium",
+    "description": "Full-grain Italian leather belt with solid brass buckle.",
+    "price": 119.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1553704571-c32d20e6c74c?w=800"
+    ],
+    "category": "Accessories",
+    "subcategory": "Belts",
+    "brand": "CraftLeather",
+    "stock": 45,
+    "rating": 4.6,
+    "reviewCount": 234,
+    "featured": false,
+    "tags": ["premium"],
+    "sold": 567,
+    "createdAt": "2024-09-28"
+  },
+  {
+    "id": "prod-023",
+    "title": "Air Purifier Pro",
+    "description": "HEPA air purifier with smart sensors and whisper-quiet operation.",
+    "price": 349.99,
+    "originalPrice": 449.99,
+    "images": [
+      "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800"
+    ],
+    "category": "Home & Living",
+    "subcategory": "Appliances",
+    "brand": "CleanAir",
+    "stock": 18,
+    "rating": 4.7,
+    "reviewCount": 312,
+    "featured": false,
+    "tags": ["sale", "bestseller"],
+    "sold": 789,
+    "createdAt": "2024-10-10"
+  },
+  {
+    "id": "prod-024",
+    "title": "Cashmere Beanie",
+    "description": "100% pure cashmere beanie, unisex design with ribbed texture.",
+    "price": 89.99,
+    "originalPrice": null,
+    "images": [
+      "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800"
+    ],
+    "category": "Fashion",
+    "subcategory": "Hats",
+    "brand": "ScottishKnit",
+    "stock": 38,
+    "rating": 4.5,
+    "reviewCount": 145,
+    "featured": false,
+    "tags": ["new"],
+    "sold": 456,
+    "createdAt": "2024-11-12"
   }
 ]
