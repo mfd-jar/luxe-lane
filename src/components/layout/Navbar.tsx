@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart, User, Search, Menu, Sun, Moon, Heart } from "lucide-react";
+import { ShoppingCart, User, Search, Menu, Sun, Moon, Heart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useCart } from "@/contexts/CartContext";
 import { useState } from "react";
+import { MegaMenu } from "./MegaMenu";
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -22,16 +23,14 @@ export function Navbar() {
             <span className="text-xl font-display font-bold">LuxeStore</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/products" className="text-sm font-medium hover:text-accent transition-colors">
-              Products
+          {/* Desktop Navigation with MegaMenu */}
+          <div className="hidden lg:flex items-center space-x-1">
+            <MegaMenu />
+            <Link to="/about" className="px-4 py-2 text-sm font-medium hover:text-accent transition-colors">
+              About
             </Link>
-            <Link to="/categories" className="text-sm font-medium hover:text-accent transition-colors">
-              Categories
-            </Link>
-            <Link to="/seller/dashboard" className="text-sm font-medium hover:text-accent transition-colors">
-              Sell
+            <Link to="/contact" className="px-4 py-2 text-sm font-medium hover:text-accent transition-colors">
+              Contact
             </Link>
           </div>
 
@@ -70,23 +69,35 @@ export function Navbar() {
               </Link>
             </Button>
 
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              <Menu className="h-5 w-5" />
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-2">
-            <Link to="/products" className="block py-2 hover:text-accent transition-colors">
-              Products
+          <div className="lg:hidden py-4 space-y-1 animate-fade-in border-t border-border/50">
+            <Link to="/products" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              All Products
             </Link>
-            <Link to="/categories" className="block py-2 hover:text-accent transition-colors">
+            <Link to="/categories" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
               Categories
             </Link>
-            <Link to="/seller/dashboard" className="block py-2 hover:text-accent transition-colors">
-              Sell
+            <Link to="/seller/dashboard" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              Seller Dashboard
+            </Link>
+            <Link to="/orders" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              My Orders
+            </Link>
+            <Link to="/about" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              About Us
+            </Link>
+            <Link to="/contact" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              Contact
+            </Link>
+            <Link to="/faq" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+              Help & FAQ
             </Link>
           </div>
         )}
