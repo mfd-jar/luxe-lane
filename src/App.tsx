@@ -18,8 +18,19 @@ import Orders from "./pages/Orders";
 import Wishlist from "./pages/Wishlist";
 import Search from "./pages/Search";
 import SellerDashboard from "./pages/seller/Dashboard";
+import ProductManagement from "./pages/seller/ProductManagement";
+import ProductForm from "./pages/seller/ProductForm";
+import OrderManagement from "./pages/seller/OrderManagement";
+import ReviewManagement from "./pages/seller/ReviewManagement";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import Profile from "./pages/Profile";
+import OrderDetail from "./pages/OrderDetail";
+import Categories from "./pages/Categories";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,11 +54,23 @@ const App = () => (
                   <Route path="/checkout" element={<Checkout />} />
                   <Route path="/checkout/success" element={<CheckoutSuccess />} />
                   <Route path="/orders" element={<Orders />} />
+                  <Route path="/orders/:id" element={<OrderDetail />} />
                   <Route path="/wishlist" element={<Wishlist />} />
                   <Route path="/search" element={<Search />} />
+                  <Route path="/categories" element={<Categories />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/faq" element={<FAQ />} />
                   <Route path="/seller/dashboard" element={<SellerDashboard />} />
+                  <Route path="/seller/products" element={<ProductManagement />} />
+                  <Route path="/seller/products/new" element={<ProductForm />} />
+                  <Route path="/seller/products/:id/edit" element={<ProductForm />} />
+                  <Route path="/seller/orders" element={<OrderManagement />} />
+                  <Route path="/seller/reviews" element={<ReviewManagement />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
