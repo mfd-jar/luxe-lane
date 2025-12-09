@@ -5,9 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CartProvider } from "@/contexts/CartContext";
+import { CompareProvider } from "@/contexts/CompareContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Chatbot } from "@/components/layout/Chatbot";
+import { CompareBar } from "@/components/CompareBar";
 import Index from "./pages/Index";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -17,6 +19,7 @@ import CheckoutSuccess from "./pages/CheckoutSuccess";
 import Orders from "./pages/Orders";
 import Wishlist from "./pages/Wishlist";
 import Search from "./pages/Search";
+import Compare from "./pages/Compare";
 import SellerDashboard from "./pages/seller/Dashboard";
 import ProductManagement from "./pages/seller/ProductManagement";
 import ProductForm from "./pages/seller/ProductForm";
@@ -39,7 +42,8 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <CartProvider>
-        <TooltipProvider>
+        <CompareProvider>
+          <TooltipProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
@@ -58,6 +62,7 @@ const App = () => (
                   <Route path="/wishlist" element={<Wishlist />} />
                   <Route path="/search" element={<Search />} />
                   <Route path="/categories" element={<Categories />} />
+                  <Route path="/compare" element={<Compare />} />
                   <Route path="/profile" element={<Profile />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
@@ -77,9 +82,11 @@ const App = () => (
               </main>
               <Footer />
               <Chatbot />
+              <CompareBar />
             </div>
           </BrowserRouter>
         </TooltipProvider>
+        </CompareProvider>
       </CartProvider>
     </ThemeProvider>
   </QueryClientProvider>

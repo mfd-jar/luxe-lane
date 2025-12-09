@@ -405,12 +405,20 @@ export default function Products() {
                   key={product.id}
                   id={product.id}
                   title={product.title}
+                  description={product.description}
                   price={product.price}
                   originalPrice={product.originalPrice}
                   image={product.images[0]}
+                  images={product.images}
                   rating={product.rating}
                   reviewCount={product.reviewCount}
                   tags={product.tags}
+                  category={product.category}
+                  subcategory={product.subcategory}
+                  brand={product.brand}
+                  stock={product.stock}
+                  sold={product.sold}
+                  createdAt={product.createdAt}
                   viewMode={viewMode}
                   onQuickView={() => setQuickViewProduct(product)}
                 />
