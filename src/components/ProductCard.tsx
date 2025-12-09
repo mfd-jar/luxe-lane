@@ -1,20 +1,30 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart, Heart, Star, Eye } from "lucide-react";
+import { ShoppingCart, Heart, Star, Eye, GitCompare, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useCart } from "@/contexts/CartContext";
+import { useCompare } from "@/contexts/CompareContext";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface ProductCardProps {
   id: string;
   title: string;
+  description?: string;
   price: number;
   originalPrice?: number | null;
   image: string;
+  images?: string[];
   rating: number;
   reviewCount: number;
   tags?: string[];
+  category?: string;
+  subcategory?: string;
+  brand?: string;
+  stock?: number;
+  sold?: number;
+  createdAt?: string;
   viewMode?: "grid" | "large" | "list";
   onQuickView?: () => void;
 }
@@ -22,18 +32,56 @@ interface ProductCardProps {
 export function ProductCard({
   id,
   title,
+  description = "",
   price,
   originalPrice,
   image,
+  images = [],
   rating,
   reviewCount,
   tags,
+  category = "",
+  subcategory = "",
+  brand = "",
+  stock = 0,
+  sold = 0,
+  createdAt = "",
   viewMode = "grid",
   onQuickView,
 }: ProductCardProps) {
   const { addToCart } = useCart();
+  const { addToCompare, removeFromCompare, isInCompare, maxCompareItems, compareList } = useCompare();
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+
+  const inCompare = isInCompare(id);
+  const canAddToCompare = compareList.length < maxCompareItems;
+
+  const handleToggleCompare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const product = {
+      id,
+      title,
+      description,
+      price,
+      originalPrice,
+      images: images.length > 0 ? images : [image],
+      category,
+      subcategory,
+      brand,
+      stock,
+      rating,
+      reviewCount,
+      tags,
+      sold,
+      createdAt,
+    };
+    if (inCompare) {
+      removeFromCompare(id);
+    } else if (canAddToCompare) {
+      addToCompare(product);
+    }
+  };
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -134,6 +182,22 @@ export function ProductCard({
                 <Button
                   variant="outline"
                   size="icon"
+                  onClick={handleToggleCompare}
+                  className={cn(
+                    "hover:border-accent",
+                    inCompare && "border-accent bg-accent/10"
+                  )}
+                  disabled={!inCompare && !canAddToCompare}
+                >
+                  {inCompare ? (
+                    <Check className="h-5 w-5 text-accent" />
+                  ) : (
+                    <GitCompare className="h-5 w-5" />
+                  )}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
                   onClick={handleWishlist}
                   className="hover:border-accent"
                 >
@@ -187,14 +251,9 @@ export function ProductCard({
             </Badge>
           )}
 
-          {/* Tags */}
+          {/* Tags - positioned below compare button */}
           {tags && tags.length > 0 && (
-            <div
-              className={cn(
-                "absolute flex gap-2",
-                discount > 0 ? "top-10 left-3" : "top-3 left-3"
-              )}
-            >
+            <div className="absolute top-12 left-3 flex gap-2">
               {tags.slice(0, 2).map((tag) => (
                 <Badge
                   key={tag}
@@ -204,6 +263,13 @@ export function ProductCard({
                 </Badge>
               ))}
             </div>
+          )}
+
+          {/* Discount Badge */}
+          {discount > 0 && (
+            <Badge className="absolute top-3 left-12 bg-destructive text-destructive-foreground font-bold">
+              -{discount}%
+            </Badge>
           )}
 
           {/* Wishlist Button */}
@@ -220,6 +286,25 @@ export function ProductCard({
               )}
             />
           </Button>
+
+          {/* Compare Checkbox */}
+          <button
+            onClick={handleToggleCompare}
+            disabled={!inCompare && !canAddToCompare}
+            className={cn(
+              "absolute top-3 left-3 h-8 w-8 rounded-lg flex items-center justify-center transition-all z-10",
+              inCompare
+                ? "bg-accent text-accent-foreground"
+                : "bg-background/80 backdrop-blur hover:bg-background text-foreground",
+              !inCompare && !canAddToCompare && "opacity-50 cursor-not-allowed"
+            )}
+          >
+            {inCompare ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <GitCompare className="h-4 w-4" />
+            )}
+          </button>
 
           {/* Hover Actions */}
           <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
