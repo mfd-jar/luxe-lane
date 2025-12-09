@@ -16,6 +16,7 @@ interface ProductCardProps {
   reviewCount: number;
   tags?: string[];
   viewMode?: "grid" | "large" | "list";
+  onQuickView?: () => void;
 }
 
 export function ProductCard({
@@ -28,6 +29,7 @@ export function ProductCard({
   reviewCount,
   tags,
   viewMode = "grid",
+  onQuickView,
 }: ProductCardProps) {
   const { addToCart } = useCart();
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -233,6 +235,10 @@ export function ProductCard({
                 variant="secondary"
                 size="icon"
                 className="bg-background/80 hover:bg-background"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onQuickView?.();
+                }}
               >
                 <Eye className="h-4 w-4" />
               </Button>
