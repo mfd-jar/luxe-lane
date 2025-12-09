@@ -2,6 +2,8 @@ import { useState, useMemo } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFilters } from "@/components/filters/ProductFilters";
 import { ActiveFilters } from "@/components/filters/ActiveFilters";
+import { Pagination } from "@/components/Pagination";
+import { QuickViewModal } from "@/components/QuickViewModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -35,6 +37,8 @@ import products from "@/data/products.json";
 import categories from "@/data/categories.json";
 import { cn } from "@/lib/utils";
 
+type Product = (typeof products)[0];
+
 type ViewMode = "grid" | "large" | "list";
 type SortOption = "featured" | "newest" | "price-low" | "price-high" | "rating" | "popularity" | "bestseller";
 
@@ -49,6 +53,13 @@ export default function Products() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilters, setShowFilters] = useState(true);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(12);
+  
+  // Quick view state
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const maxPrice = 1500;
 
@@ -138,18 +149,32 @@ export default function Products() {
     searchQuery,
   ]);
 
+  // Paginated products
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return filteredProducts.slice(start, start + itemsPerPage);
+  }, [filteredProducts, currentPage, itemsPerPage]);
+
+  // Reset to page 1 when filters change
+  const handleFilterChange = () => {
+    setCurrentPage(1);
+  };
+
   const toggleCategory = (category: string) => {
     setSelectedCategories((prev) =>
       prev.includes(category)
         ? prev.filter((c) => c !== category)
         : [...prev, category]
     );
+    handleFilterChange();
   };
 
   const toggleBrand = (brand: string) => {
     setSelectedBrands((prev) =>
       prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
     );
+    handleFilterChange();
   };
 
   const toggleRating = (rating: number) => {
@@ -158,6 +183,7 @@ export default function Products() {
         ? prev.filter((r) => r !== rating)
         : [...prev, rating]
     );
+    handleFilterChange();
   };
 
   const resetFilters = () => {
@@ -167,6 +193,12 @@ export default function Products() {
     setPriceRange([0, maxPrice]);
     setOnlyOnSale(false);
     setSearchQuery("");
+    handleFilterChange();
+  };
+
+  const handleItemsPerPageChange = (items: number) => {
+    setItemsPerPage(items);
+    setCurrentPage(1);
   };
 
   const activeFiltersCount =
@@ -368,7 +400,7 @@ export default function Products() {
                 viewMode === "list" && "grid-cols-1"
               )}
             >
-              {filteredProducts.map((product) => (
+              {paginatedProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   id={product.id}
@@ -380,9 +412,20 @@ export default function Products() {
                   reviewCount={product.reviewCount}
                   tags={product.tags}
                   viewMode={viewMode}
+                  onQuickView={() => setQuickViewProduct(product)}
                 />
               ))}
             </div>
+
+            {/* Pagination */}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={filteredProducts.length}
+              itemsPerPage={itemsPerPage}
+              onPageChange={setCurrentPage}
+              onItemsPerPageChange={handleItemsPerPageChange}
+            />
 
             {/* Empty State */}
             {filteredProducts.length === 0 && (
@@ -402,6 +445,13 @@ export default function Products() {
           </div>
         </div>
       </div>
+
+      {/* Quick View Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={!!quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }
