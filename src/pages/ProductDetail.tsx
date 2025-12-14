@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShoppingCart, Heart, Star, Truck, Shield, ArrowLeft } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
+import { useRecentlyViewed } from "@/contexts/RecentlyViewedContext";
+import { RecentlyViewed } from "@/components/RecentlyViewed";
 import products from "@/data/products.json";
 import reviews from "@/data/reviews.json";
 import { toast } from "sonner";
@@ -14,7 +16,22 @@ export default function ProductDetail() {
   const product = products.find(p => p.id === id);
   const productReviews = reviews.filter(r => r.productId === id);
   const { addToCart } = useCart();
+  const { addToRecentlyViewed } = useRecentlyViewed();
   const [selectedImage, setSelectedImage] = useState(0);
+
+  useEffect(() => {
+    if (product) {
+      addToRecentlyViewed({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.images[0],
+        rating: product.rating,
+        reviewCount: product.reviewCount,
+      });
+    }
+  }, [product?.id]);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   if (!product) {
@@ -236,6 +253,9 @@ export default function ProductDetail() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Recently Viewed */}
+      <RecentlyViewed excludeProductId={id} />
     </div>
   );
 }
