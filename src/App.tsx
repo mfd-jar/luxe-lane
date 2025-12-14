@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CartProvider } from "@/contexts/CartContext";
 import { CompareProvider } from "@/contexts/CompareContext";
+import { RecentlyViewedProvider } from "@/contexts/RecentlyViewedContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Chatbot } from "@/components/layout/Chatbot";
@@ -43,7 +44,8 @@ const App = () => (
     <ThemeProvider>
       <CartProvider>
         <CompareProvider>
-          <TooltipProvider>
+          <RecentlyViewedProvider>
+            <TooltipProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
@@ -85,7 +87,8 @@ const App = () => (
               <CompareBar />
             </div>
           </BrowserRouter>
-        </TooltipProvider>
+          </TooltipProvider>
+          </RecentlyViewedProvider>
         </CompareProvider>
       </CartProvider>
     </ThemeProvider>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
+import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { ArrowRight, TrendingUp, Shield, Truck, Zap, Tag } from "lucide-react";
 import products from "@/data/products.json";
 import categories from "@/data/categories.json";
@@ -252,6 +253,11 @@ export default function Index() {
             </Button>
           </div>
         </div>
+      </section>
+
+      {/* Recently Viewed */}
+      <section className="container mx-auto px-4">
+        <RecentlyViewed />
       </section>
 
       {/* CTA Section */}
