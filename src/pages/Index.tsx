@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
 import { RecentlyViewed } from "@/components/RecentlyViewed";
+import { QuickViewModal } from "@/components/QuickViewModal";
+import { useQuickView } from "@/hooks/useQuickView";
 import { ArrowRight, TrendingUp, Shield, Truck, Zap, Tag } from "lucide-react";
 import products from "@/data/products.json";
 import categories from "@/data/categories.json";
@@ -18,12 +20,19 @@ import { CountdownTimer } from "@/components/CountdownTimer";
 export default function Index() {
   const featuredProducts = products.filter(p => p.featured).slice(0, 4);
   const saleProducts = products.filter(p => p.originalPrice).slice(0, 4);
+  const { quickViewProduct, isQuickViewOpen, openQuickView, closeQuickView } = useQuickView();
   
   // Flash sale ends in 6 hours from now
   const flashSaleEndTime = new Date(Date.now() + 6 * 60 * 60 * 1000);
 
   return (
     <div className="min-h-screen">
+      {/* Quick View Modal */}
+      <QuickViewModal
+        product={quickViewProduct}
+        isOpen={isQuickViewOpen}
+        onClose={closeQuickView}
+      />
       {/* Promotional Banners Carousel */}
       <section className="container mx-auto px-4 py-8">
         <Carousel className="w-full">
@@ -142,9 +151,11 @@ export default function Index() {
                 price={product.price}
                 originalPrice={product.originalPrice}
                 image={product.images[0]}
+                images={product.images}
                 rating={product.rating}
                 reviewCount={product.reviewCount}
                 tags={product.tags}
+                onQuickView={() => openQuickView(product.id)}
               />
             ))}
           </div>
@@ -237,9 +248,11 @@ export default function Index() {
                 price={product.price}
                 originalPrice={product.originalPrice}
                 image={product.images[0]}
+                images={product.images}
                 rating={product.rating}
                 reviewCount={product.reviewCount}
                 tags={product.tags}
+                onQuickView={() => openQuickView(product.id)}
               />
             ))}
           </div>
