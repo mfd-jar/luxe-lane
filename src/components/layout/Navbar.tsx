@@ -1,15 +1,30 @@
-import { Link } from "react-router-dom";
-import { ShoppingCart, User, Search, Menu, Sun, Moon, Heart, X } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ShoppingCart, User, Search, Menu, Sun, Moon, Heart, X, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { useState } from "react";
 import { MegaMenu } from "./MegaMenu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { itemCount } = useCart();
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <nav className="sticky top-0 z-50 glass border-b">
@@ -63,11 +78,62 @@ export function Navbar() {
               </Link>
             </Button>
 
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/profile">
-                <User className="h-5 w-5" />
-              </Link>
-            </Button>
+            {/* User Menu with Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="relative">
+                  {isAuthenticated && user?.avatar ? (
+                    <img 
+                      src={user.avatar} 
+                      alt={user.name} 
+                      className="h-6 w-6 rounded-full"
+                    />
+                  ) : (
+                    <User className="h-5 w-5" />
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {isAuthenticated ? (
+                  <>
+                    <div className="px-2 py-1.5 text-sm font-medium">
+                      {user?.name || user?.username}
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link to="/profile" className="cursor-pointer">
+                        <User className="mr-2 h-4 w-4" />
+                        Profile
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/orders" className="cursor-pointer">
+                        <ShoppingCart className="mr-2 h-4 w-4" />
+                        My Orders
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive">
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Logout
+                    </DropdownMenuItem>
+                  </>
+                ) : (
+                  <>
+                    <DropdownMenuItem asChild>
+                      <Link to="/login" className="cursor-pointer">
+                        Sign In
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/register" className="cursor-pointer">
+                        Create Account
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -96,9 +162,18 @@ export function Navbar() {
             <Link to="/contact" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
               Contact
             </Link>
-            <Link to="/faq" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
-              Help & FAQ
-            </Link>
+            {isAuthenticated ? (
+              <button 
+                onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
+                className="block w-full text-left py-3 px-2 hover:bg-muted rounded-lg transition-colors text-destructive"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link to="/login" className="block py-3 px-2 hover:bg-muted rounded-lg transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                Sign In
+              </Link>
+            )}
           </div>
         )}
       </div>

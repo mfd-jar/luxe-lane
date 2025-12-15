@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CartProvider } from "@/contexts/CartContext";
 import { CompareProvider } from "@/contexts/CompareContext";
 import { RecentlyViewedProvider } from "@/contexts/RecentlyViewedContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Chatbot } from "@/components/layout/Chatbot";
@@ -46,48 +47,50 @@ const App = () => (
         <CompareProvider>
           <RecentlyViewedProvider>
             <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <div className="flex flex-col min-h-screen">
-              <Navbar />
-              <main className="flex-1">
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/products" element={<Products />} />
-                  <Route path="/product/:id" element={<ProductDetail />} />
-                  <Route path="/cart" element={<Cart />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  <Route path="/checkout/success" element={<CheckoutSuccess />} />
-                  <Route path="/orders" element={<Orders />} />
-                  <Route path="/orders/:id" element={<OrderDetail />} />
-                  <Route path="/wishlist" element={<Wishlist />} />
-                  <Route path="/search" element={<Search />} />
-                  <Route path="/categories" element={<Categories />} />
-                  <Route path="/compare" element={<Compare />} />
-                  <Route path="/profile" element={<Profile />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/faq" element={<FAQ />} />
-                  <Route path="/seller/dashboard" element={<SellerDashboard />} />
-                  <Route path="/seller/products" element={<ProductManagement />} />
-                  <Route path="/seller/products/new" element={<ProductForm />} />
-                  <Route path="/seller/products/:id/edit" element={<ProductForm />} />
-                  <Route path="/seller/orders" element={<OrderManagement />} />
-                  <Route path="/seller/reviews" element={<ReviewManagement />} />
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/register" element={<Register />} />
-                  <Route path="/forgot-password" element={<ForgotPassword />} />
-                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </main>
-              <Footer />
-              <Chatbot />
-              <CompareBar />
-            </div>
-          </BrowserRouter>
-          </TooltipProvider>
+              <BrowserRouter>
+                <AuthProvider>
+                  <Toaster />
+                  <Sonner />
+                  <div className="flex flex-col min-h-screen">
+                    <Navbar />
+                    <main className="flex-1">
+                      <Routes>
+                        <Route path="/" element={<Index />} />
+                        <Route path="/products" element={<Products />} />
+                        <Route path="/product/:id" element={<ProductDetail />} />
+                        <Route path="/cart" element={<Cart />} />
+                        <Route path="/checkout" element={<Checkout />} />
+                        <Route path="/checkout/success" element={<CheckoutSuccess />} />
+                        <Route path="/orders" element={<Orders />} />
+                        <Route path="/orders/:id" element={<OrderDetail />} />
+                        <Route path="/wishlist" element={<Wishlist />} />
+                        <Route path="/search" element={<Search />} />
+                        <Route path="/categories" element={<Categories />} />
+                        <Route path="/compare" element={<Compare />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/contact" element={<Contact />} />
+                        <Route path="/faq" element={<FAQ />} />
+                        <Route path="/seller/dashboard" element={<SellerDashboard />} />
+                        <Route path="/seller/products" element={<ProductManagement />} />
+                        <Route path="/seller/products/new" element={<ProductForm />} />
+                        <Route path="/seller/products/:id/edit" element={<ProductForm />} />
+                        <Route path="/seller/orders" element={<OrderManagement />} />
+                        <Route path="/seller/reviews" element={<ReviewManagement />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />} />
+                        <Route path="/forgot-password" element={<ForgotPassword />} />
+                        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                        <Route path="*" element={<NotFound />} />
+                      </Routes>
+                    </main>
+                    <Footer />
+                    <Chatbot />
+                    <CompareBar />
+                  </div>
+                </AuthProvider>
+              </BrowserRouter>
+            </TooltipProvider>
           </RecentlyViewedProvider>
         </CompareProvider>
       </CartProvider>
