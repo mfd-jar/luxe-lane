@@ -12,6 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Chatbot } from "@/components/layout/Chatbot";
 import { CompareBar } from "@/components/CompareBar";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -59,24 +60,24 @@ const App = () => (
                         <Route path="/products" element={<Products />} />
                         <Route path="/product/:id" element={<ProductDetail />} />
                         <Route path="/cart" element={<Cart />} />
-                        <Route path="/checkout" element={<Checkout />} />
-                        <Route path="/checkout/success" element={<CheckoutSuccess />} />
-                        <Route path="/orders" element={<Orders />} />
-                        <Route path="/orders/:id" element={<OrderDetail />} />
-                        <Route path="/wishlist" element={<Wishlist />} />
+                        <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+                        <Route path="/checkout/success" element={<ProtectedRoute><CheckoutSuccess /></ProtectedRoute>} />
+                        <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
+                        <Route path="/orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
+                        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
                         <Route path="/search" element={<Search />} />
                         <Route path="/categories" element={<Categories />} />
                         <Route path="/compare" element={<Compare />} />
-                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                         <Route path="/about" element={<About />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/faq" element={<FAQ />} />
-                        <Route path="/seller/dashboard" element={<SellerDashboard />} />
-                        <Route path="/seller/products" element={<ProductManagement />} />
-                        <Route path="/seller/products/new" element={<ProductForm />} />
-                        <Route path="/seller/products/:id/edit" element={<ProductForm />} />
-                        <Route path="/seller/orders" element={<OrderManagement />} />
-                        <Route path="/seller/reviews" element={<ReviewManagement />} />
+                        <Route path="/seller/dashboard" element={<ProtectedRoute><SellerDashboard /></ProtectedRoute>} />
+                        <Route path="/seller/products" element={<ProtectedRoute><ProductManagement /></ProtectedRoute>} />
+                        <Route path="/seller/products/new" element={<ProtectedRoute><ProductForm /></ProtectedRoute>} />
+                        <Route path="/seller/products/:id/edit" element={<ProtectedRoute><ProductForm /></ProtectedRoute>} />
+                        <Route path="/seller/orders" element={<ProtectedRoute><OrderManagement /></ProtectedRoute>} />
+                        <Route path="/seller/reviews" element={<ProtectedRoute><ReviewManagement /></ProtectedRoute>} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/register" element={<Register />} />
                         <Route path="/forgot-password" element={<ForgotPassword />} />
