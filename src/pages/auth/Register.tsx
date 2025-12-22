@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { PasswordStrengthIndicator, validatePasswordStrength } from "@/components/auth/PasswordStrengthIndicator";
+import { EmailValidation, validateEmail } from "@/components/auth/EmailValidation";
 import {
   User,
   Store,
@@ -24,6 +26,9 @@ import {
   Globe,
   Instagram,
   Facebook,
+  Eye,
+  EyeOff,
+  X,
 } from "lucide-react";
 
 interface BuyerFormData {
@@ -64,6 +69,8 @@ export default function Register() {
   const [step, setStep] = useState(1);
   const [avatarPreview, setAvatarPreview] = useState<string>("");
   const [logoPreview, setLogoPreview] = useState<string>("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [buyerData, setBuyerData] = useState<BuyerFormData>({
     name: "",
@@ -122,21 +129,31 @@ export default function Register() {
     e.preventDefault();
 
     if (role === "buyer") {
+      const emailValidation = validateEmail(buyerData.email);
+      if (!emailValidation.valid) {
+        toast.error("Please enter a valid email address");
+        return;
+      }
+      if (!validatePasswordStrength(buyerData.password)) {
+        toast.error("Password doesn't meet all requirements");
+        return;
+      }
       if (buyerData.password !== buyerData.confirmPassword) {
         toast.error("Passwords don't match");
         return;
       }
-      if (buyerData.password.length < 8) {
-        toast.error("Password must be at least 8 characters");
+    } else {
+      const emailValidation = validateEmail(sellerData.email);
+      if (!emailValidation.valid) {
+        toast.error("Please enter a valid email address");
         return;
       }
-    } else {
+      if (!validatePasswordStrength(sellerData.password)) {
+        toast.error("Password doesn't meet all requirements");
+        return;
+      }
       if (sellerData.password !== sellerData.confirmPassword) {
         toast.error("Passwords don't match");
-        return;
-      }
-      if (sellerData.password.length < 8) {
-        toast.error("Password must be at least 8 characters");
         return;
       }
     }
@@ -147,18 +164,32 @@ export default function Register() {
 
   const nextStep = () => {
     if (role === "buyer") {
-      if (step === 1 && (!buyerData.name || !buyerData.email)) {
-        toast.error("Please fill in required fields");
-        return;
+      if (step === 1) {
+        if (!buyerData.name || !buyerData.email) {
+          toast.error("Please fill in required fields");
+          return;
+        }
+        const emailValidation = validateEmail(buyerData.email);
+        if (!emailValidation.valid) {
+          toast.error(emailValidation.message || "Please enter a valid email");
+          return;
+        }
       }
       if (step === 2 && (!buyerData.password || !buyerData.confirmPassword)) {
         toast.error("Please fill in password fields");
         return;
       }
     } else {
-      if (step === 1 && (!sellerData.ownerName || !sellerData.email)) {
-        toast.error("Please fill in required fields");
-        return;
+      if (step === 1) {
+        if (!sellerData.ownerName || !sellerData.email) {
+          toast.error("Please fill in required fields");
+          return;
+        }
+        const emailValidation = validateEmail(sellerData.email);
+        if (!emailValidation.valid) {
+          toast.error(emailValidation.message || "Please enter a valid email");
+          return;
+        }
       }
       if (step === 2 && (!sellerData.storeName || !sellerData.brandName)) {
         toast.error("Please fill in store details");
@@ -389,6 +420,7 @@ export default function Register() {
                       required
                     />
                   </div>
+                  <EmailValidation email={buyerData.email} />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -442,19 +474,28 @@ export default function Register() {
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="password"
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       placeholder="••••••••"
-                      className="pl-10"
+                      className="pl-10 pr-10"
                       value={buyerData.password}
                       onChange={(e) =>
                         setBuyerData({ ...buyerData, password: e.target.value })
                       }
                       required
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Minimum 8 characters
-                  </p>
+                  <PasswordStrengthIndicator password={buyerData.password} />
                 </div>
 
                 <div className="space-y-2">
@@ -465,9 +506,9 @@ export default function Register() {
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="confirmPassword"
-                      type="password"
+                      type={showConfirmPassword ? "text" : "password"}
                       placeholder="••••••••"
-                      className="pl-10"
+                      className="pl-10 pr-10"
                       value={buyerData.confirmPassword}
                       onChange={(e) =>
                         setBuyerData({
@@ -477,7 +518,40 @@ export default function Register() {
                       }
                       required
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
                   </div>
+                  {buyerData.confirmPassword && (
+                    <div
+                      className={cn(
+                        "flex items-center gap-1.5 text-xs mt-2",
+                        buyerData.password === buyerData.confirmPassword
+                          ? "text-green-500"
+                          : "text-destructive"
+                      )}
+                    >
+                      {buyerData.password === buyerData.confirmPassword ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Passwords match</span>
+                        </>
+                      ) : (
+                        <>
+                          <X className="h-3.5 w-3.5" />
+                          <span>Passwords don't match</span>
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -663,6 +737,7 @@ export default function Register() {
                     required
                   />
                 </div>
+                <EmailValidation email={sellerData.email} />
               </div>
 
               <div className="space-y-2">
@@ -803,19 +878,28 @@ export default function Register() {
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="sellerPassword"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
-                    className="pl-10"
+                    className="pl-10 pr-10"
                     value={sellerData.password}
                     onChange={(e) =>
                       setSellerData({ ...sellerData, password: e.target.value })
                     }
                     required
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Minimum 8 characters
-                </p>
+                <PasswordStrengthIndicator password={sellerData.password} />
               </div>
 
               <div className="space-y-2">
@@ -826,9 +910,9 @@ export default function Register() {
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="sellerConfirmPassword"
-                    type="password"
+                    type={showConfirmPassword ? "text" : "password"}
                     placeholder="••••••••"
-                    className="pl-10"
+                    className="pl-10 pr-10"
                     value={sellerData.confirmPassword}
                     onChange={(e) =>
                       setSellerData({
@@ -838,7 +922,40 @@ export default function Register() {
                     }
                     required
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
+                {sellerData.confirmPassword && (
+                  <div
+                    className={cn(
+                      "flex items-center gap-1.5 text-xs mt-2",
+                      sellerData.password === sellerData.confirmPassword
+                        ? "text-green-500"
+                        : "text-destructive"
+                    )}
+                  >
+                    {sellerData.password === sellerData.confirmPassword ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Passwords match</span>
+                      </>
+                    ) : (
+                      <>
+                        <X className="h-3.5 w-3.5" />
+                        <span>Passwords don't match</span>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           )}
