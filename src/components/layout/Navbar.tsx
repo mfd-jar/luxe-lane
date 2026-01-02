@@ -17,12 +17,12 @@ import {
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { itemCount } = useCart();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, profile, signOut } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await signOut();
     navigate("/login");
   };
 
@@ -82,11 +82,11 @@ export function Navbar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="relative">
-                  {isAuthenticated && user?.avatar ? (
+                  {isAuthenticated && profile?.avatar_url ? (
                     <img 
-                      src={user.avatar} 
-                      alt={user.name} 
-                      className="h-6 w-6 rounded-full"
+                      src={profile.avatar_url} 
+                      alt={profile.full_name || 'User'} 
+                      className="h-6 w-6 rounded-full object-cover"
                     />
                   ) : (
                     <User className="h-5 w-5" />
@@ -97,7 +97,7 @@ export function Navbar() {
                 {isAuthenticated ? (
                   <>
                     <div className="px-2 py-1.5 text-sm font-medium">
-                      {user?.name || user?.username}
+                      {profile?.full_name || 'User'}
                     </div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
