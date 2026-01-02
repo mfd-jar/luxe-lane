@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { PasswordStrengthIndicator, validatePasswordStrength } from "@/components/auth/PasswordStrengthIndicator";
 import { EmailValidation, validateEmail } from "@/components/auth/EmailValidation";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   User,
   Store,
@@ -29,6 +30,7 @@ import {
   Eye,
   EyeOff,
   X,
+  Loader2,
 } from "lucide-react";
 
 interface BuyerFormData {
@@ -65,12 +67,20 @@ interface SellerFormData {
 
 export default function Register() {
   const navigate = useNavigate();
+  const { signUp, isAuthenticated } = useAuth();
   const [role, setRole] = useState<"buyer" | "seller" | null>(null);
   const [step, setStep] = useState(1);
   const [avatarPreview, setAvatarPreview] = useState<string>("");
   const [logoPreview, setLogoPreview] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Redirect if already authenticated
+  if (isAuthenticated) {
+    navigate("/");
+    return null;
+  }
 
   const [buyerData, setBuyerData] = useState<BuyerFormData>({
     name: "",
@@ -125,7 +135,7 @@ export default function Register() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (role === "buyer") {
@@ -142,6 +152,31 @@ export default function Register() {
         toast.error("Passwords don't match");
         return;
       }
+
+      setIsLoading(true);
+      const { error } = await signUp(buyerData.email, buyerData.password, {
+        full_name: buyerData.name,
+        phone: buyerData.phone,
+        avatar_url: buyerData.avatar,
+        role: 'buyer',
+        address: {
+          street: buyerData.address,
+          city: buyerData.city,
+          country: buyerData.country,
+        },
+      });
+      setIsLoading(false);
+
+      if (error) {
+        if (error.message.includes("already registered")) {
+          toast.error("This email is already registered. Please sign in.");
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+
+      navigate("/");
     } else {
       const emailValidation = validateEmail(sellerData.email);
       if (!emailValidation.valid) {
@@ -156,10 +191,41 @@ export default function Register() {
         toast.error("Passwords don't match");
         return;
       }
-    }
 
-    toast.success("Account created successfully!");
-    navigate("/login");
+      setIsLoading(true);
+      const { error } = await signUp(sellerData.email, sellerData.password, {
+        full_name: sellerData.ownerName,
+        phone: sellerData.phone,
+        role: 'seller',
+        store_name: sellerData.storeName,
+        brand_name: sellerData.brandName,
+        logo_url: sellerData.logo,
+        store_description: sellerData.description,
+        business_type: 'business',
+        address: {
+          street: sellerData.businessAddress,
+          city: sellerData.city,
+          country: sellerData.country,
+        },
+        social_links: {
+          website: sellerData.website,
+          instagram: sellerData.instagram,
+          facebook: sellerData.facebook,
+        },
+      });
+      setIsLoading(false);
+
+      if (error) {
+        if (error.message.includes("already registered")) {
+          toast.error("This email is already registered. Please sign in.");
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+
+      navigate("/");
+    }
   };
 
   const nextStep = () => {
